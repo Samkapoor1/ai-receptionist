@@ -1,0 +1,26 @@
+
+from abc import ABC, abstractmethod
+
+
+class AIProvider(ABC):
+    """Common interface for all AI providers."""
+
+    @abstractmethod
+    def generate_response(self, message, business_context):
+        pass
+
+
+class DemoProvider(AIProvider):
+    """A free simulated provider for testing."""
+
+    def generate_response(self, message, business_context):
+        return (
+            "Thank you for contacting us! "
+            "I received your message: "
+            f"{message}. "
+            "Business information: {business_context}"
+        )
+
+
+def get_ai_provider():
+    return DemoProvider()
