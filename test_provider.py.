@@ -1,0 +1,11 @@
+
+from ai_provider import get_ai_provider
+
+provider = get_ai_provider()
+
+response = provider.generate_response(
+    "Do you offer appointments?",
+    "We provide appointments Monday to Friday."
+)
+
+print("AI Receptionist:", response)
